@@ -350,7 +350,7 @@ a.lcard:hover{transform:translateY(-2px)}
 @media(max-width:600px){.rk .hm{display:none}.rk td,.rk th{padding:8px 6px}}
 </style>
 <section id="rankList" hidden>
-  <header class="pagehead"><div class="wrap"><h1>Ranking try out</h1><p>Nilai terbaik setiap peserta, diurutkan dari total tertinggi. Try out terbaru tampil paling depan.</p></div></header>
+  <header class="pagehead"><div class="wrap"><h1>Ranking try out</h1><p>Yang dihitung hanya percobaan pertama setiap peserta (mengulang tidak mengubah ranking), diurutkan dari total tertinggi. Try out terbaru tampil paling depan.</p></div></header>
   <div class="wrap lift">
     <div class="totab" id="rkTabs"></div>
     <div class="rkbox" id="rkBody"></div>
@@ -1046,7 +1046,7 @@ function showRank(){
   const el=$('rkBody');el.innerHTML='<div class="rkempty">Memuat ranking…</div>';
   show('rankList');
   fetchRank().then(d=>{const g=(d.data||{})[rkSel]||{rows:[],peserta:0};
-    el.innerHTML=`<div class="rkhead"><b>${esc(rkSel)}</b><small>${g.peserta} peserta · nilai terbaik tiap nama</small></div>`+rkTable(rkSel,g.rows,100);
+    el.innerHTML=`<div class="rkhead"><b>${esc(rkSel)}</b><small>${g.peserta} peserta · percobaan pertama tiap nama</small></div>`+rkTable(rkSel,g.rows,100);
   }).catch(e=>{el.innerHTML=rkMsg(e)});
 }
 $('rkTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;rkSel=b.dataset.t;showRank()});

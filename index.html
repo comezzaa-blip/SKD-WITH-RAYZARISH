@@ -105,7 +105,7 @@ a.card:hover{outline:2px solid var(--red)}
 @keyframes shine{to{background-position:-200% 0}}
 @keyframes twinkle{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:.9;transform:scale(1)}}
 .steps{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));margin-top:6px}
-.steps div{background:var(--card);border-radius:18px;padding:16px}
+.steps a{background:var(--card);border-radius:18px;padding:16px}
 .steps b{display:block;font-size:28px;font-weight:800;color:var(--red);line-height:1}
 .steps span{color:var(--mute);font-size:14px}
 </style>
@@ -218,10 +218,10 @@ a.card:hover{outline:2px solid var(--red)}
     <div class="rkbox" id="hRank"></div>
     <div class="grouph"><h2>Cara belajar</h2></div>
     <div class="steps">
-      <div><b>1</b><span>Baca modul sesuai subtes yang paling lemah.</span></div>
-      <div><b>2</b><span>Coba contoh soal di akhir setiap modul.</span></div>
-      <div><b>3</b><span>Kerjakan try out dengan waktu penuh.</span></div>
-      <div><b>4</b><span>Pelajari pembahasan, lalu ulangi modulnya.</span></div>
+      <a href="#modul"><b>1</b><h3>Baca modul</h3><span>Pelajari materi, mulai dari subtes yang paling lemah.</span><em>Buka modul ›</em></a>
+      <a href="#video"><b>2</b><h3>Tonton video belajar</h3><span>Pahami cara cepat lewat video singkat.</span><em>Tonton video ›</em></a>
+      <a href="#latihan"><b>3</b><h3>Kerjakan latihan soal</h3><span>Latihan per materi, langsung ada pembahasan.</span><em>Mulai latihan ›</em></a>
+      <a href="#tryout"><b>4</b><h3>Ikuti try out</h3><span>Kerjakan dengan waktu penuh, lalu pelajari pembahasannya.</span><em>Kerjakan try out ›</em></a>
     </div>
   </div>
 </section>
@@ -292,7 +292,7 @@ a.card:hover{outline:2px solid var(--red)}
 <style>
 a.lcard{text-decoration:none;color:inherit;transition:transform .15s}
 .lparts{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0 6px}
-.lpart{display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:14px;background:rgba(255,255,255,.18);border:1.5px solid rgba(255,255,255,.45);color:#fff;text-decoration:none;font-weight:700;font-size:15px;min-width:180px}
+.lpart{display:flex;flex-direction:column;gap:2px;padding:10px 16px;border-radius:14px;background:#0b5e33;border:1.5px solid #0b5e33;box-shadow:0 3px 0 rgb(0 0 0/.18);color:#fff;text-decoration:none;font-weight:700;font-size:15px;min-width:180px}
 .lpart small{font-size:11.5px;font-weight:700;opacity:.85;text-transform:uppercase;letter-spacing:.04em}
 .lpart em{font-style:normal;font-size:12.5px;font-weight:600;opacity:.85}
 .lpart.on{background:#fff;color:var(--btnc);border-color:#fff}
@@ -364,7 +364,7 @@ a.lcard:hover{transform:translateY(-2px)}
 .rkempty{padding:22px 14px;color:var(--mute);text-align:center}
 .rkmore{display:block;text-align:center;font-weight:800;color:var(--btnc);text-decoration:none;padding:12px}
 .btabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.btabs a{color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:10px 18px;border-radius:14px;background:rgb(255 255 255/.16);border:1.5px solid rgb(255 255 255/.35);min-height:44px;display:inline-flex;align-items:center}
+.btabs a{color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:10px 18px;border-radius:14px;background:#0b5e33;border:1.5px solid #0b5e33;box-shadow:0 3px 0 rgb(0 0 0/.18);min-height:44px;display:inline-flex;align-items:center}
 .btabs a.on{background:#fff;color:var(--btnc);border-color:#fff}
 .lgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
 .lcard{background:var(--card);border-radius:16px;padding:14px;box-shadow:0 6px 18px rgb(20 80 40/.08);display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:12px;align-items:center;border-left:5px solid var(--lc)}
@@ -448,21 +448,48 @@ a.lcard:hover{transform:translateY(-2px)}
 .rk tbody tr:nth-child(2){background:linear-gradient(90deg,#f1f5f9,transparent 70%)}
 .rk tbody tr:nth-child(3){background:linear-gradient(90deg,#ffedd5,transparent 70%)}
 .rkbox .rk{margin:0 8px 8px;width:calc(100% - 16px)}
-.steps div{border:1px solid var(--line);position:relative;overflow:hidden}
-.steps div:nth-child(1){background:linear-gradient(150deg,#dcfce7,#fff 60%)}
-.steps div:nth-child(2){background:linear-gradient(150deg,#e0f2fe,#fff 60%)}
-.steps div:nth-child(3){background:linear-gradient(150deg,#fef3c7,#fff 60%)}
-.steps div:nth-child(4){background:linear-gradient(150deg,#fce7f3,#fff 60%)}
+.steps a{border:1px solid var(--line);position:relative;overflow:hidden}
+.steps a:nth-child(1){background:linear-gradient(150deg,#dcfce7,#fff 60%)}
+.steps a:nth-child(2){background:linear-gradient(150deg,#e0f2fe,#fff 60%)}
+.steps a:nth-child(3){background:linear-gradient(150deg,#fef3c7,#fff 60%)}
+.steps a:nth-child(4){background:linear-gradient(150deg,#fce7f3,#fff 60%)}
 .steps b{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-size:22px;color:#fff;background:var(--grad);margin-bottom:10px}
-.steps div:nth-child(2) b{background:linear-gradient(135deg,#38bdf8,#1d4ed8)}
-.steps div:nth-child(3) b{background:linear-gradient(135deg,#fbbf24,#d97706)}
-.steps div:nth-child(4) b{background:linear-gradient(135deg,#f472b6,#be185d)}
+.steps a:nth-child(2) b{background:linear-gradient(135deg,#38bdf8,#1d4ed8)}
+.steps a:nth-child(3) b{background:linear-gradient(135deg,#fbbf24,#d97706)}
+.steps a:nth-child(4) b{background:linear-gradient(135deg,#f472b6,#be185d)}
 .steps span{color:var(--ink);font-weight:500}
 </style>
 <style>
 .hhero,.pagehead,.rhero,.hero{background:var(--bw),var(--grad)}
 body{background-image:var(--bl)}
 #home{background:var(--bl),linear-gradient(180deg,#e9f9ef 0,#f4fbf6 420px,#f1f6f2 100%)}
+
+/* menu terpilih: putih + garis kuning; belum terpilih: hijau tua solid */
+.btabs a,.lpart{position:relative;transition:transform .12s}
+.btabs a:hover,.lpart:hover{transform:translateY(-1px)}
+.btabs a.on,.lpart.on{background:#fff;color:var(--btnc);border-color:#fff;box-shadow:0 3px 0 #fbbf24,0 6px 16px rgb(0 0 0/.15)}
+.btabs a.on:before,.lpart.on:before{content:'';position:absolute;left:14px;right:14px;bottom:-9px;height:4px;border-radius:4px;background:#fbbf24}
+.btabs a.on:after{content:'✓';margin-left:8px;font-size:13px;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--btnc);color:#fff}
+.menu a{position:relative}
+.menu a:not(.on):hover{background:rgb(0 0 0/.12)}
+.menu a.on:after{content:'';position:absolute;left:12px;right:12px;bottom:3px;height:3px;border-radius:3px;background:#fbbf24}
+.crumb{background:#0b5e33!important}
+.steps a{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;border-radius:18px;padding:16px;transition:transform .15s,box-shadow .15s}
+.steps a:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgb(20 80 40/.15)}
+.steps h3{font-size:17px;margin:0;color:var(--ink,#14301f)}
+.steps em{font-style:normal;font-weight:800;font-size:14px;color:var(--btnc);margin-top:auto;padding-top:6px}
+.foot{background:var(--bw),var(--grad);color:#fff;margin-top:10px;padding:34px 0 26px}
+.foot .wrap{display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
+.foot .fbrand{font-weight:800;font-size:15px;letter-spacing:.06em}
+.foot .fbrand span{font-family:"Great Vibes","Allura",cursive;font-weight:400;font-size:34px;letter-spacing:0;margin-left:4px}
+.foot .reach{font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;opacity:.9}
+.soc{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.soc a{display:flex;align-items:center;gap:10px;background:#fff;color:#14301f;text-decoration:none;font-weight:800;font-size:15px;padding:8px 16px 8px 8px;border-radius:16px;box-shadow:0 4px 0 rgb(0 0 0/.15);transition:transform .15s}
+.soc a:hover{transform:translateY(-2px)}
+.soc a i{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;color:#fff}
+.soc a small{display:block;font-size:11px;font-weight:700;color:#64748b;line-height:1}
+.foot .copy{font-size:12.5px;opacity:.8}
+body.focus .foot{display:none}
 </style>
 
 <style>
@@ -1117,5 +1144,15 @@ route();
 
 }
 </script>
+<footer class="foot"><div class="wrap">
+<div class="fbrand">SKD WITH<span>Rayzarish</span></div>
+<div class="reach">Reach me on</div>
+<div class="soc">
+<a href="https://www.tiktok.com/@rayzarish" target="_blank" rel="noopener"><i style="background:#111"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M16.6 2h-3.4v13.3a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9a6.4 6.4 0 1 0 5.4 6.3V8.6a8 8 0 0 0 4.4 1.3V6.5a4.5 4.5 0 0 1-4.4-4.5z"/></svg></i><span><small>TikTok</small>rayzarish</span></a>
+<a href="https://www.instagram.com/rayzarish" target="_blank" rel="noopener"><i style="background:linear-gradient(45deg,#f9a825,#e91e63 50%,#7b1fa2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="#fff" stroke="none"/></svg></i><span><small>Instagram</small>rayzarish</span></a>
+<a href="https://www.facebook.com/rayzarish" target="_blank" rel="noopener"><i style="background:#1877f2"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M14 8.5V6.8c0-.8.5-1.3 1.4-1.3H17V2.2h-2.6C11.6 2.2 10.4 4 10.4 6.4v2.1H8v3.3h2.4V22H14V11.8h2.6l.4-3.3z"/></svg></i><span><small>Facebook</small>rayzarish</span></a>
+</div>
+<div class="copy">© 2026 SKD WITH RAYZARISH · Belajar SKD CPNS gratis</div>
+</div></footer>
 </body>
 </html>

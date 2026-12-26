@@ -887,7 +887,7 @@ const load=()=>{try{return JSON.parse(store.get(KEY)||'null')}catch(e){return nu
 const VIEWS=['akunView','home','modList','modView','latView','vidView','toList','rankList','start','startBody','exam','result'];
 const show=id=>{VIEWS.forEach(x=>$(x).hidden=true);(id==='start'?['start','startBody']:[id]).forEach(x=>$(x).hidden=false);document.body.classList.toggle('focus',id==='exam');document.body.classList.toggle('gate',id==='akunView');const m=id==='home'?'beranda':id==='vidView'?'modul':/^latihan/.test(location.hash.slice(1))?'latihan':/^mod/.test(id)?'modul':id==='rankList'?'ranking':'tryout';document.querySelectorAll('.menu a').forEach(a=>a.classList.toggle('on',a.dataset.m===m));window.scrollTo(0,0)};
 
-function initTO(){let prev=load();if(prev&&prev.u&&(!AKUN||prev.u!==AKUN.u))prev=null;
+function initTO(){let prev=load();let A0=null;try{A0=JSON.parse(store.get('skd-akun')||'null')}catch(e){}if(prev&&prev.u&&(!A0||prev.u!==A0.u))prev=null;
 if(prev&&prev.n===SOAL.length){
   $('iNama').value=prev.nama||'';$('iKontak').value=prev.kontak||'';
   if(prev.done&&prev.result){st=prev}
